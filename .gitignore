@@ -1,0 +1,17 @@
+# Terraform working directories (provider binaries, cached modules)
+.terraform/
+
+# State files: contain secrets, live in S3
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files that might hold secrets (keep normal tfvars committed)
+*.secret.tfvars
+
+# OS / editor clutter
+.DS_Store
+.vscode/
