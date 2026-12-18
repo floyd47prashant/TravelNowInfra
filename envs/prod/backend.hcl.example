@@ -1,0 +1,27 @@
+# ------------------------------------------------------------------
+# Remote state settings for this environment.
+#
+# Setup:
+#   1. cp backend.hcl.example backend.hcl
+#   2. Replace <STATE_BUCKET_NAME> with the bootstrap output:
+#        cd ../../bootstrap && terraform output -raw state_bucket_name
+#   3. terraform init -backend-config=backend.hcl
+#
+# backend.hcl is git-ignored; only this example file is committed.
+# ------------------------------------------------------------------
+
+# S3 bucket created by bootstrap/
+bucket = "<STATE_BUCKET_NAME>"
+
+# Path of the state file inside the bucket; unique per environment
+# (dev/terraform.tfstate, prod/terraform.tfstate)
+key = "prod/terraform.tfstate"
+
+# Must match the region the state bucket was created in
+region = "ap-south-1"
+
+# Encrypt the state object at rest (state can contain secrets)
+encrypt = true
+
+# S3-native state locking (Terraform >= 1.10); stops two applies running at once
+use_lockfile = true
